@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macbease — LPU Campus Event Management & Registration Portal</title>
+    <style>
+        /* ==================== BASE & TYPOGRAPHY ==================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f6f7fb;
+            color: #525866;
+            font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.55;
+        }
+
+        h1, h2, h3, h4 {
+            color: #181826;
+            margin-top: 0;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* ==================== STICKY TOP NAVIGATION BAR ==================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid #e6e8f0;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            padding: 12px 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #181826;
+            letter-spacing: -0.3px;
+            cursor: pointer;
+        }
+
+        .brand-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+            display: inline-block;
+        }
+
+        .lpu-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4f46e5;
+            background-color: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 2px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link {
+            color: #525866;
+            background-color: transparent;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover {
+            background-color: #eef2ff;
+            color: #181826;
+        }
+
+        .nav-link.active {
+            background-color: #181826;
+            color: #ffffff;
+        }
+
+        .nav-counter {
+            background-color: #e11d48;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            line-height: 1.2;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-guest {
+            background-color: #f1f5f9;
+            color: #525866;
+            border: 1px solid #e2e8f0;
+        }
+
+        .status-guest:hover {
+            background-color: #e2e8f0;
+            color: #181826;
+        }
+
+        .status-guest .status-dot {
+            background-color: #94a3b8;
+        }
+
+        .status-logged {
+            background-color: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-logged:hover {
+            background-color: #d1fae5;
+        }
+
+        .status-logged .status-dot {
+            background-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+        }
+
+        /* ==================== SOFT PASTEL HERO BANNER ==================== */
+        .hero-wrapper {
+            padding: 28px 0 18px 0;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 52%, #fff7ed 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 42px 28px 36px 28px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            color: #4f46e5;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            margin-bottom: 16px;
+        }
+
+        .hero-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #e11d48;
+        }
+
+        .hero-card h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0 0 10px 0;
+            color: #181826;
+        }
+
+        .hero-subtitle {
+            max-width: 640px;
+            margin: 0 auto 24px auto;
+            font-size: 15.5px;
+            color: #525866;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .hero-stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            border: 1px solid #e6e8f0;
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #525866;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .hero-stat-pill strong {
+            color: #181826;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .stat-dot-indigo { width: 8px; height: 8px; border-radius: 50%; background-color: #4f46e5; }
+        .stat-dot-emerald { width: 8px; height: 8px; border-radius: 50%; background-color: #059669; }
+        .stat-dot-amber { width: 8px; height: 8px; border-radius: 50%; background-color: #d97706; }
+
+        /* ==================== LIVE ACTIVITY STRIP ==================== */
+        .live-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: #ffffff;
+            border: 1px solid #e6e8f0;
+            border-radius: 14px;
+            padding: 11px 18px;
+            margin: 0 auto 28px auto;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            font-size: 14px;
+            color: #181826;
+            font-weight: 500;
+        }
+
+        .live-badge {
+            background-color: #e11d48;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 6px;
+            letter-spacing: 0.6px;
+        }
+
+        /* ==================== SECTION HEADERS & FILTER BAR ==================== */
+        .section {
+            padding-bottom: 44px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14.5px;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            background-color: #ffffff;
+            border: 1px solid #e6e8f0;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin: 0 auto 28px auto;
+            max-width: 880px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            background-color: #f8fafc;
+            border: 1px solid #dde1ec;
+            color: #181826;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .filter-bar input {
+            flex: 1 1 260px;
+        }
+
+        .filter-bar select {
+            flex: 0 1 190px;
+            cursor: pointer;
+        }
+
+        .filter-bar input:focus,
+        .filter-bar select:focus,
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+
+        /* ==================== FLEXBOX EVENT CARDS ==================== */
+        .events-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .event-card {
+            background-color: #ffffff;
+            border: 1px solid #e6e8f0;
+            border-top: 4px solid #4f46e5;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            width: 340px;
+            max-width: 100%;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+        }
+
+        .card-competition { border-top-color: #4f46e5; }
+        .card-workshop { border-top-color: #0d9488; }
+        .card-seminar { border-top-color: #d97706; }
+        .card-fest { border-top-color: #e11d48; }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .cat-pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        .cat-competition { background-color: #eef2ff; color: #4f46e5; }
+        .cat-workshop { background-color: #f0fdfa; color: #0d9488; }
+        .cat-seminar { background-color: #fffbeb; color: #d97706; }
+        .cat-fest { background-color: #fff1f2; color: #e11d48; }
+
+        .event-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: #181826;
+        }
+
+        .event-desc {
+            font-size: 14px;
+            color: #525866;
+            margin: 0 0 16px 0;
+        }
+
+        .event-meta {
+            background-color: #f8fafc;
+            border: 1px solid #eef0f6;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #e6e8f0;
+        }
+
+        .meta-row:last-child {
+            border-bottom: none;
+        }
+
+        .meta-label {
+            color: #64748b;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .meta-value {
+            color: #181826;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Seat Capacity Progress Bar & Status Pill */
+        .seat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            margin-bottom: 7px;
+        }
+
+        .seat-count-text {
+            font-weight: 700;
+            color: #181826;
+        }
+
+        .status-tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .status-available {
+            background-color: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-fast {
+            background-color: #fffbeb;
+            color: #d97706;
+            border: 1px solid #fde68a;
+        }
+
+        .status-full {
+            background-color: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: #e6e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .fill-emerald { background-color: #059669; }
+        .fill-amber { background-color: #d97706; }
+        .fill-rose { background-color: #e11d48; }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: #4f46e5;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #4338ca;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+        }
+
+        .btn-teal {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+
+        .btn-teal:hover {
+            background-color: #0f766e;
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+        }
+
+        .btn-amber {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+
+        .btn-amber:hover {
+            background-color: #b45309;
+        }
+
+        .btn-rose {
+            background-color: #e11d48;
+            color: #ffffff;
+        }
+
+        .btn-rose:hover {
+            background-color: #be123c;
+        }
+
+        .btn-emerald {
+            background-color: #059669;
+            color: #ffffff;
+        }
+
+        .btn-emerald:hover {
+            background-color: #047857;
+        }
+
+        .btn-dark {
+            background-color: #181826;
+            color: #ffffff;
+        }
+
+        .btn-dark:hover {
+            background-color: #2d2d44;
+        }
+
+        .btn-soft {
+            background-color: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+        }
+
+        .btn-soft:hover {
+            background-color: #e0e7ff;
+        }
+
+        .btn-soft-rose {
+            background-color: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #fecdd3;
+        }
+
+        .btn-soft-rose:hover {
+            background-color: #ffe4e6;
+        }
+
+        .btn-soft-emerald {
+            background-color: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+
+        .btn-soft-emerald:hover {
+            background-color: #d1fae5;
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: #525866;
+            border: 1px solid #dde1ec;
+        }
+
+        .btn-outline:hover {
+            background-color: #f8fafc;
+            color: #181826;
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            font-size: 12.5px;
+            border-radius: 8px;
+        }
+
+        .btn-disabled,
+        .btn-disabled:hover {
+            background-color: #e2e8f0;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* ==================== CARDS, FORMS & AUTH TABS ==================== */
+        .panel-card {
+            background-color: #ffffff;
+            border: 1px solid #e6e8f0;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            padding: 28px;
+            margin: 0 auto 24px auto;
+            max-width: 580px;
+            width: 100%;
+        }
+
+        .panel-card-wide {
+            max-width: 960px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 22px;
+            gap: 6px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            border: none;
+            background-color: transparent;
+            color: #525866;
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .auth-tab.active {
+            background-color: #ffffff;
+            color: #181826;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+        }
+
+        .demo-hint {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #4f46e5;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: #525866;
+        }
+
+        .demo-hint strong {
+            color: #181826;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .form-row .form-group {
+            flex: 1 1 220px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #181826;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: #f8fafc;
+            border: 1px solid #dde1ec;
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 14px;
+            color: #181826;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .form-control[readonly] {
+            background-color: #f1f5f9;
+            color: #525866;
+            cursor: default;
+        }
+
+        /* Inline Feedback & Confirmation Banners */
+        .feedback-box {
+            display: none;
+            border-radius: 10px;
+            padding: 11px 14px;
+            margin: 14px 0;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .feedback-error {
+            background-color: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+        }
+
+        .feedback-success {
+            background-color: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .confirm-banner {
+            display: none;
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin: 0 auto 22px auto;
+            max-width: 960px;
+            text-align: center;
+        }
+
+        .confirm-banner p {
+            margin: 0 0 12px 0;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== STUDENT PROFILE CARD ==================== */
+        .profile-card {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e6e8f0;
+            border-left: 5px solid #059669;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            padding: 20px 24px;
+            margin: 0 auto 24px auto;
+            max-width: 960px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background-color: #eef2ff;
+            color: #4f46e5;
+            border: 1px solid #c7d2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .profile-info h3 {
+            margin: 0 0 3px 0;
+            font-size: 17px;
+        }
+
+        .profile-meta {
+            margin: 0;
+            font-size: 13.5px;
+            color: #525866;
+        }
+
+        .vid-chip {
+            display: inline-block;
+            background-color: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        /* ==================== PRINTABLE MACBEASE DIGITAL EVENT PASS ==================== */
+        .pass-card {
+            display: none;
+            background-color: #ffffff;
+            border: 2px dashed #10b981;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(5, 150, 105, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto 26px auto;
+            overflow: hidden;
+        }
+
+        .pass-header {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pass-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #065f46;
+        }
+
+        .pass-header small {
+            display: block;
+            color: #047857;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .pass-id-pill {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .pass-divider {
+            border-top: 2px dashed #a7f3d0;
+            margin: 0 22px;
+        }
+
+        .pass-body {
+            padding: 22px 24px;
+        }
+
+        .pass-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .pass-field {
+            flex: 1 1 220px;
+            background-color: #f8fafc;
+            border: 1px solid #eef0f6;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .pass-field-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 3px;
+        }
+
+        .pass-field-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: #181826;
+        }
+
+        .pass-footer {
+            padding: 0 24px 22px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pass-note {
+            font-size: 12.5px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .pass-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== MY REGISTERED EVENTS TICKETS ==================== */
+        .ticket-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background-color: #f8fafc;
+            border: 1px solid #e6e8f0;
+            border-left: 4px solid #059669;
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            transition: background-color 0.2s ease;
+        }
+
+        .ticket-item:hover {
+            background-color: #ffffff;
+        }
+
+        .ticket-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 15.5px;
+        }
+
+        .ticket-info p {
+            margin: 0;
+            font-size: 13px;
+            color: #525866;
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== NOTIFICATIONS ==================== */
+        .card-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eef0f6;
+        }
+
+        .card-header-bar h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+        }
+
+        .count-pill {
+            background-color: #eef2ff;
+            color: #4f46e5;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .notice-item {
+            background-color: #f8fafc;
+            border: 1px solid #eef0f6;
+            border-left: 4px solid #4f46e5;
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #181826;
+        }
+
+        .notice-indigo { border-left-color: #4f46e5; }
+        .notice-emerald { border-left-color: #059669; }
+        .notice-teal { border-left-color: #0d9488; }
+        .notice-amber { border-left-color: #d97706; }
+        .notice-rose { border-left-color: #e11d48; }
+
+        .notice-time {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* ==================== ORGANIZER DASHBOARD ==================== */
+        .admin-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background-color: #ffffff;
+            border: 1px solid #e6e8f0;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            padding: 18px 22px;
+            margin: 0 auto 22px auto;
+            max-width: 960px;
+        }
+
+        .admin-stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin: 0 auto 26px auto;
+            max-width: 960px;
+        }
+
+        .admin-stat-card {
+            flex: 1 1 200px;
+            background-color: #ffffff;
+            border: 1px solid #e6e8f0;
+            border-top: 4px solid #4f46e5;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            padding: 18px 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .admin-stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-accent-indigo { border-top-color: #4f46e5; }
+        .stat-accent-emerald { border-top-color: #059669; }
+        .stat-accent-amber { border-top-color: #d97706; }
+        .stat-accent-rose { border-top-color: #e11d48; }
+
+        .admin-stat-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+            margin: 0 0 8px 0;
+        }
+
+        .admin-stat-value {
+            font-size: 30px;
+            font-weight: 800;
+            color: #181826;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .capacity-chip {
+            display: inline-block;
+            background-color: #eef2ff;
+            color: #4f46e5;
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+        }
+
+        /* Responsive Tables */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid #eef0f6;
+            font-size: 13.5px;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #525866;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e6e8f0;
+            color: #64748b;
+            text-align: center;
+            padding: 20px 16px;
+            font-size: 13.5px;
+            margin-top: 20px;
+        }
+
+        .footer strong {
+            color: #181826;
+        }
+
+        /* ==================== RESPONSIVE MOBILE POLISH ==================== */
+        @media (max-width: 720px) {
+            .nav-inner {
+                justify-content: center;
+            }
+
+            .hero-card {
+                padding: 28px 18px;
+            }
+
+            .hero-card h1 {
+                font-size: 24px;
+            }
+
+            .panel-card {
+                padding: 20px 16px;
+            }
+
+            .event-card {
+                width: 100%;
+            }
+        }
+
+        /* ==================== PRINT ONLY THE MACBEASE DIGITAL EVENT PASS ==================== */
+        @media print {
+            body {
+                background-color: #ffffff;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #digitalPassCard,
+            #digitalPassCard * {
+                visibility: visible;
+            }
+
+            #digitalPassCard {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                max-width: 100%;
+                box-shadow: none;
+                border: 2px dashed #059669;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <!-- Left Brand -->
+            <div class="brand" onclick="showSection('eventsSection')">
+                <span class="brand-dot"></span>
+                <span>Macbease</span>
+                <span class="lpu-tag">LPU</span>
+            </div>
+
+            <!-- Center Pill Links -->
+            <div class="nav-links">
+                <a id="nav-eventsSection" class="nav-link active" onclick="showSection('eventsSection')">Upcoming Events</a>
+                <a id="nav-studentSection" class="nav-link" onclick="showSection('studentSection')">Student Portal</a>
+                <a id="nav-noticeSection" class="nav-link" onclick="showSection('noticeSection')">
+                    Notifications <span id="navNoticeCount" class="nav-counter">0</span>
+                </a>
+                <a id="nav-adminSection" class="nav-link" onclick="showSection('adminSection')">Organizer Dashboard</a>
+            </div>
+
+            <!-- Right Login Status Pill -->
+            <div id="navLoginPill" class="status-pill status-guest" onclick="showSection('studentSection')">
+                <span class="status-dot"></span>
+                <span id="navLoginText">Not Logged In</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO BANNER & LIVE STRIP ==================== -->
+    <div class="container hero-wrapper">
+        <div class="hero-card">
+            <div class="hero-pill">
+                <span class="hero-pill-dot"></span>
+                <span>Macbease &bull; LPU Campus Events 2026</span>
+            </div>
+            <h1>LPU Campus Event Management & Registration Portal</h1>
+            <p class="hero-subtitle">
+                Discover Lovely Professional University fests, workshops, seminars, and competitions. Track live seat availability and generate your printable Macbease Digital Event Pass instantly.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat-pill">
+                    <span class="stat-dot-indigo"></span>
+                    <span>Upcoming Events:</span>
+                    <strong id="heroLiveEvents">0</strong>
+                </div>
+                <div class="hero-stat-pill">
+                    <span class="stat-dot-emerald"></span>
+                    <span>Open Seats:</span>
+                    <strong id="heroAvailSeats">0</strong>
+                </div>
+                <div class="hero-stat-pill">
+                    <span class="stat-dot-amber"></span>
+                    <span>Registrations:</span>
+                    <strong id="heroTotalRegs">0</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="live-strip">
+            <span class="live-badge">LIVE</span>
+            <span id="liveBannerText">Welcome to Macbease! Sign in with your LPU VID No to register for upcoming campus events.</span>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 1: UPCOMING EVENTS ==================== -->
+    <section id="eventsSection" class="section container">
+        <div class="section-heading">
+            <h2>Upcoming Campus Events</h2>
+            <p>Search by event title or venue, and filter by category or seat availability</p>
+        </div>
+
+        <!-- Floating Filter Bar -->
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Search events by title or venue..." onkeyup="displayEvents()">
+            <select id="categoryFilter" onchange="displayEvents()">
+                <option value="All">All Categories</option>
+                <option value="Competition">Competition</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Fest">Fest</option>
+            </select>
+            <select id="statusFilter" onchange="displayEvents()">
+                <option value="All">All Status</option>
+                <option value="Available">Seats Available</option>
+                <option value="Full">Housefull</option>
+            </select>
+        </div>
+
+        <!-- Flexbox Event Cards Container -->
+        <div id="eventsContainer" class="events-grid">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: STUDENT PORTAL ==================== -->
+    <section id="studentSection" class="section container" style="display: none;">
+        <div class="section-heading">
+            <h2>LPU Student Portal</h2>
+            <p>Sign in with your LPU VID No & Password to book seats and manage your Macbease passes</p>
+        </div>
+
+        <!-- A. Student Authentication View (When Logged Out) -->
+        <div id="studentAuthCard" class="panel-card">
+            <div class="auth-tabs">
+                <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Student Login</button>
+                <button id="tabSignup" class="auth-tab" onclick="switchAuthTab('signup')">New Student Register</button>
+            </div>
+
+            <!-- Login Tab -->
+            <div id="loginPanel">
+                <div class="demo-hint">
+                    <div>
+                        <strong>Demo LPU Student Accounts:</strong><br>
+                        VID <strong>12601234</strong> (Amrit Anand, B.Tech CSE) or <strong>12605678</strong> (Priya Sharma, B.Tech IT) &bull; Pass: <strong>lpu123</strong>
+                    </div>
+                    <button class="btn btn-soft btn-sm" onclick="fillDemoStudent()">Fill Demo VID</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginVid">LPU VID No</label>
+                    <input type="text" id="loginVid" class="form-control" placeholder="Enter your LPU VID (e.g. 12601234)">
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password">
+                </div>
+
+                <div id="loginFeedback" class="feedback-box"></div>
+
+                <button class="btn btn-primary btn-full" onclick="loginStudent()">Sign In to Macbease</button>
+            </div>
+
+            <!-- New Student Register Tab -->
+            <div id="signupPanel" style="display: none;">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="e.g. Rohan Kumar">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signupVid">LPU VID No</label>
+                        <input type="text" id="signupVid" class="form-control" placeholder="e.g. 12609911">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupCourse">Course & Branch</label>
+                        <input type="text" id="signupCourse" class="form-control" placeholder="e.g. B.Tech CSE">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signupEmail">Email ID</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="e.g. rohan@lpu.in">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create a password">
+                    </div>
+                </div>
+
+                <div id="signupFeedback" class="feedback-box"></div>
+
+                <button class="btn btn-primary btn-full" onclick="signupStudent()">Register & Sign In</button>
+            </div>
+        </div>
+
+        <!-- B. Logged-In Student Portal Content -->
+        <div id="studentPortalContent" style="display: none;">
+            <!-- Student Profile Bar -->
+            <div class="profile-card">
+                <div class="profile-info">
+                    <div id="profileAvatar" class="profile-avatar">AA</div>
+                    <div>
+                        <h3>
+                            <span id="profileName"></span>
+                            <span id="profileVidChip" class="vid-chip"></span>
+                        </h3>
+                        <p class="profile-meta">
+                            <span id="profileCourse"></span> &bull; <span id="profileEmail"></span>
+                        </p>
+                    </div>
+                </div>
+                <button class="btn btn-soft-rose btn-sm" onclick="logoutStudent()">Logout</button>
+            </div>
+
+            <!-- Event Registration Form (Auto-filled from LPU Profile) -->
+            <div class="panel-card">
+                <h3 style="margin-bottom: 6px;">Register for a Campus Event</h3>
+                <p class="muted" style="margin: 0 0 18px 0;">Your LPU student profile is auto-filled. Select an event to reserve your seat.</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regName">Student Name</label>
+                        <input type="text" id="regName" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="regVid">LPU VID No</label>
+                        <input type="text" id="regVid" class="form-control" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regCourse">Course & Branch</label>
+                        <input type="text" id="regCourse" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email ID</label>
+                        <input type="email" id="regEmail" class="form-control" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEventSelect">Select Campus Event</label>
+                    <select id="regEventSelect" class="form-control"></select>
+                </div>
+
+                <div id="regFeedback" class="feedback-box"></div>
+
+                <button class="btn btn-emerald btn-full" onclick="registerForEvent()">Confirm Registration</button>
+            </div>
+
+            <!-- Printable Macbease Digital Event Pass -->
+            <div id="digitalPassCard" class="pass-card">
+                <div class="pass-header">
+                    <div>
+                        <h3>Macbease Digital Event Pass</h3>
+                        <small>Macbease &bull; Lovely Professional University</small>
+                    </div>
+                    <span id="passRegId" class="pass-id-pill">MCB-0000</span>
+                </div>
+
+                <div class="pass-divider"></div>
+
+                <div class="pass-body">
+                    <div class="pass-grid">
+                        <div class="pass-field">
+                            <span class="pass-field-label">Student Name</span>
+                            <span id="passName" class="pass-field-val"></span>
+                        </div>
+                        <div class="pass-field">
+                            <span class="pass-field-label">LPU VID No</span>
+                            <span id="passVid" class="pass-field-val"></span>
+                        </div>
+                        <div class="pass-field">
+                            <span class="pass-field-label">Course & Branch</span>
+                            <span id="passCourse" class="pass-field-val"></span>
+                        </div>
+                        <div class="pass-field">
+                            <span class="pass-field-label">Email ID</span>
+                            <span id="passEmail" class="pass-field-val"></span>
+                        </div>
+                        <div class="pass-field">
+                            <span class="pass-field-label">Event Title</span>
+                            <span id="passEvent" class="pass-field-val"></span>
+                        </div>
+                        <div class="pass-field">
+                            <span class="pass-field-label">Schedule</span>
+                            <span id="passSchedule" class="pass-field-val"></span>
+                        </div>
+                        <div class="pass-field">
+                            <span class="pass-field-label">Venue</span>
+                            <span id="passVenue" class="pass-field-val"></span>
+                        </div>
+                        <div class="pass-field">
+                            <span class="pass-field-label">Registered On</span>
+                            <span id="passTime" class="pass-field-val"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pass-footer">
+                    <p class="pass-note">Carry a printed or PDF copy of this pass along with your LPU ID card.</p>
+                    <div class="pass-actions no-print">
+                        <button class="btn btn-emerald btn-sm" onclick="printPass()">Print / Save Pass</button>
+                        <button class="btn btn-outline btn-sm" onclick="closePass()">Close Pass</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Registered Events Card -->
+            <div class="panel-card panel-card-wide">
+                <div class="card-header-bar">
+                    <h3>My Registered Events <span id="myEventsCount" class="count-pill">0</span></h3>
+                    <span class="muted">View your Macbease Digital Pass or cancel a seat anytime</span>
+                </div>
+                <div id="myEventsFeedback" class="feedback-box"></div>
+                <div id="myRegistrationsContainer">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: NOTIFICATIONS ==================== -->
+    <section id="noticeSection" class="section container" style="display: none;">
+        <div class="section-heading">
+            <h2>Notifications & Activity</h2>
+            <p>Real-time updates for registrations, seat releases, and new Macbease campus events</p>
+        </div>
+
+        <div class="panel-card panel-card-wide">
+            <div class="card-header-bar">
+                <h3>Activity Feed <span id="noticeFeedCount" class="count-pill">0</span></h3>
+                <button class="btn btn-soft-rose btn-sm" onclick="clearNotifications()">Clear All</button>
+            </div>
+            <div id="notificationsContainer">
+                <!-- Rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: ORGANIZER DASHBOARD ==================== -->
+    <section id="adminSection" class="section container" style="display: none;">
+        <div class="section-heading">
+            <h2>Organizer Dashboard</h2>
+            <p>Create campus events, manage seat capacity, and monitor student registrations</p>
+        </div>
+
+        <!-- A. Organizer Login View -->
+        <div id="adminAuthCard" class="panel-card">
+            <h3 style="margin-bottom: 6px;">Organizer Sign In</h3>
+            <p class="muted" style="margin: 0 0 16px 0;">Authorized LPU Macbease event coordinators only.</p>
+
+            <div class="demo-hint">
+                <div>
+                    <strong>Demo Organizer Credentials:</strong><br>
+                    Organizer VID: <strong>admin101</strong> &bull; Password: <strong>lpuadmin</strong>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="fillDemoAdmin()">Fill Demo Admin</button>
+            </div>
+
+            <div class="form-group">
+                <label for="adminVidInput">Organizer VID</label>
+                <input type="text" id="adminVidInput" class="form-control" placeholder="e.g. admin101">
+            </div>
+
+            <div class="form-group">
+                <label for="adminPassInput">Password</label>
+                <input type="password" id="adminPassInput" class="form-control" placeholder="Enter organizer password">
+            </div>
+
+            <div id="adminLoginFeedback" class="feedback-box"></div>
+
+            <button class="btn btn-dark btn-full" onclick="loginAdmin()">Sign In to Dashboard</button>
+        </div>
+
+        <!-- B. Organizer Authenticated Workspace -->
+        <div id="adminDashboardContent" style="display: none;">
+            <!-- Top Action Bar -->
+            <div class="admin-header-bar">
+                <div>
+                    <h3 style="margin: 0 0 2px 0; font-size: 17px;">Macbease Organizer Workspace</h3>
+                    <span class="muted">Signed in as <strong>admin101</strong> &bull; Live campus sync enabled</span>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-outline btn-sm" onclick="openResetConfirm()">Reset Demo Data</button>
+                    <button class="btn btn-soft-rose btn-sm" onclick="logoutAdmin()">Logout Organizer</button>
+                </div>
+            </div>
+
+            <!-- Inline Reset Confirmation Banner -->
+            <div id="resetConfirmBanner" class="confirm-banner">
+                <p>Reset all Macbease events, student accounts, registrations, and notifications back to default demo data?</p>
+                <div class="confirm-actions">
+                    <button class="btn btn-rose btn-sm" onclick="confirmResetDemoData()">Confirm Reset</button>
+                    <button class="btn btn-outline btn-sm" onclick="closeResetConfirm()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- 4 Top-Accented Stat Cards -->
+            <div class="admin-stats-row">
+                <div class="admin-stat-card stat-accent-indigo">
+                    <p class="admin-stat-label">Total Events</p>
+                    <p id="statTotalEvents" class="admin-stat-value">0</p>
+                </div>
+                <div class="admin-stat-card stat-accent-emerald">
+                    <p class="admin-stat-label">Total Registrations</p>
+                    <p id="statTotalRegs" class="admin-stat-value">0</p>
+                </div>
+                <div class="admin-stat-card stat-accent-amber">
+                    <p class="admin-stat-label">Total Seats Left</p>
+                    <p id="statSeatsLeft" class="admin-stat-value">0</p>
+                </div>
+                <div class="admin-stat-card stat-accent-rose">
+                    <p class="admin-stat-label">Full Events</p>
+                    <p id="statFullEvents" class="admin-stat-value">0</p>
+                </div>
+            </div>
+
+            <!-- Create New Event Card -->
+            <div class="panel-card panel-card-wide">
+                <h3 style="margin-bottom: 6px;">Create New Event</h3>
+                <p class="muted" style="margin: 0 0 18px 0;">Publish a new event directly to the Macbease Upcoming Events catalog.</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evTitle">Event Title</label>
+                        <input type="text" id="evTitle" class="form-control" placeholder="e.g. Cloud & DevOps Summit">
+                    </div>
+                    <div class="form-group">
+                        <label for="evCategory">Category</label>
+                        <select id="evCategory" class="form-control">
+                            <option value="Competition">Competition</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Seminar">Seminar</option>
+                            <option value="Fest">Fest</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evSchedule">Schedule (Date & Time)</label>
+                        <input type="text" id="evSchedule" class="form-control" placeholder="e.g. 28 Dec 2026, 10:00 AM">
+                    </div>
+                    <div class="form-group">
+                        <label for="evVenue">Venue</label>
+                        <input type="text" id="evVenue" class="form-control" placeholder="e.g. Block 34 Auditorium">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evEligibility">Eligibility Criteria</label>
+                        <input type="text" id="evEligibility" class="form-control" placeholder="e.g. All Undergraduate Students">
+                    </div>
+                    <div class="form-group">
+                        <label for="evLimit">Seat Limit</label>
+                        <input type="number" id="evLimit" class="form-control" placeholder="e.g. 50" min="1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evDesc">Description</label>
+                    <input type="text" id="evDesc" class="form-control" placeholder="Briefly describe what participants can expect">
+                </div>
+
+                <div id="adminEventFeedback" class="feedback-box"></div>
+
+                <button class="btn btn-primary" onclick="publishEvent()">Publish Event</button>
+            </div>
+
+            <!-- Manage Events & Seat Capacity Table -->
+            <div class="panel-card panel-card-wide">
+                <div class="card-header-bar">
+                    <h3>Manage Events & Seat Capacity</h3>
+                    <span class="muted">Expand seat capacity or remove events live</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Category</th>
+                                <th>Schedule</th>
+                                <th>Venue</th>
+                                <th>Booked / Limit</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="manageEventsTableBody">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Registered Participants Table -->
+            <div class="panel-card panel-card-wide">
+                <div class="card-header-bar">
+                    <h3>Registered Participants <span id="adminRegCount" class="count-pill">0</span></h3>
+                    <span class="muted">All confirmed student registrations</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reg ID</th>
+                                <th>Name</th>
+                                <th>LPU VID</th>
+                                <th>Course</th>
+                                <th>Email</th>
+                                <th>Event</th>
+                                <th>Registered On</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participantsTableBody">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <strong>Macbease</strong> &bull; LPU Campus Event Management & Registration Portal &bull; Academic Project 2026
+    </footer>
+
+    <script>
+        /* ==================== DEFAULT DATA & STORAGE KEYS ==================== */
+        const STORAGE_KEYS = {
+            events: "macbease_events",
+            users: "macbease_users",
+            regs: "macbease_regs",
+            notices: "macbease_notices",
+            currentVid: "macbease_current_vid",
+            adminSession: "macbease_admin_session"
+        };
+
+        const DEFAULT_EVENTS = [
+            {
+                id: 1,
+                title: "CodeStorm Hackathon 2026",
+                category: "Competition",
+                schedule: "10 Dec 2026, 09:30 AM",
+                venue: "Block 34 Auditorium",
+                eligibility: "B.Tech & BCA Students",
+                limit: 40,
+                registered: 36,
+                desc: "24-hour coding marathon to build practical campus solutions with exciting prizes."
+            },
+            {
+                id: 2,
+                title: "Web Development Bootcamp",
+                category: "Workshop",
+                schedule: "14 Dec 2026, 02:00 PM",
+                venue: "Lab 204 CSE Block",
+                eligibility: "All 1st & 2nd Year Students",
+                limit: 30,
+                registered: 18,
+                desc: "Hands-on interactive session covering HTML, responsive CSS Flexbox, and JavaScript."
+            },
+            {
+                id: 3,
+                title: "AI & Future Careers Seminar",
+                category: "Seminar",
+                schedule: "18 Dec 2026, 11:00 AM",
+                venue: "Main Seminar Hall",
+                eligibility: "Open to All Departments",
+                limit: 60,
+                registered: 42,
+                desc: "Industry speakers share insights on AI projects, internships, and campus placements."
+            },
+            {
+                id: 4,
+                title: "YouthVibe Cultural Fest",
+                category: "Fest",
+                schedule: "22 Dec 2026, 05:00 PM",
+                venue: "Open Air Theatre",
+                eligibility: "All Campus Students",
+                limit: 100,
+                registered: 100,
+                desc: "Live music, dance performances, food stalls, and DJ night for the entire campus."
+            }
+        ];
+
+        const DEFAULT_USERS = [
+            {
+                vid: "12601234",
+                password: "lpu123",
+                name: "Amrit Anand",
+                course: "B.Tech CSE",
+                email: "amrit@lpu.in"
+            },
+            {
+                vid: "12605678",
+                password: "lpu123",
+                name: "Priya Sharma",
+                course: "B.Tech IT",
+                email: "priya@lpu.in"
+            }
+        ];
+
+        const ADMIN_CREDENTIALS = {
+            vid: "admin101",
+            password: "lpuadmin"
+        };
+
+        /* ==================== APPLICATION STATE ==================== */
+        let events = [];
+        let users = [];
+        let registrations = [];
+        let notifications = [];
+        let currentStudentVid = null;
+        let isAdminLoggedIn = false;
+        let pendingEventId = null;
+
+        /* ==================== UTILITY HELPERS ==================== */
+        function getTimestamp() {
+            const now = new Date();
+            return now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) +
+                ", " +
+                now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function getInitials(fullName) {
+            const parts = fullName.trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function showFeedback(elementId, message, isError) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.textContent = message;
+            el.className = "feedback-box " + (isError ? "feedback-error" : "feedback-success");
+            el.style.display = "block";
+        }
+
+        function hideFeedback(elementId) {
+            const el = document.getElementById(elementId);
+            if (el) el.style.display = "none";
+        }
+
+        function pushNotification(text, tone) {
+            notifications.unshift({
+                text: text,
+                tone: tone || "indigo",
+                time: getTimestamp()
+            });
+            document.getElementById("liveBannerText").textContent = text;
+        }
+
+        /* ==================== LOCALSTORAGE PERSISTENCE ==================== */
+        function loadState() {
+            try {
+                const sEvents = localStorage.getItem(STORAGE_KEYS.events);
+                const sUsers = localStorage.getItem(STORAGE_KEYS.users);
+                const sRegs = localStorage.getItem(STORAGE_KEYS.regs);
+                const sNotices = localStorage.getItem(STORAGE_KEYS.notices);
+                const sVid = localStorage.getItem(STORAGE_KEYS.currentVid);
+                const sAdmin = localStorage.getItem(STORAGE_KEYS.adminSession);
+
+                events = sEvents ? JSON.parse(sEvents) : JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+                users = sUsers ? JSON.parse(sUsers) : JSON.parse(JSON.stringify(DEFAULT_USERS));
+                registrations = sRegs ? JSON.parse(sRegs) : [];
+                notifications = sNotices ? JSON.parse(sNotices) : [
+                    { text: "Welcome to Macbease! Online registrations are open for LPU Campus Events 2026.", tone: "indigo", time: getTimestamp() },
+                    { text: "Filling Fast: Only 4 seats left for CodeStorm Hackathon 2026!", tone: "amber", time: getTimestamp() }
+                ];
+                currentStudentVid = sVid || null;
+                isAdminLoggedIn = sAdmin === "true";
+            } catch (error) {
+                events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+                users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+                registrations = [];
+                notifications = [
+                    { text: "Welcome to Macbease! Online registrations are open for LPU Campus Events 2026.", tone: "indigo", time: getTimestamp() }
+                ];
+                currentStudentVid = null;
+                isAdminLoggedIn = false;
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(events));
+                localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+                localStorage.setItem(STORAGE_KEYS.regs, JSON.stringify(registrations));
+                localStorage.setItem(STORAGE_KEYS.notices, JSON.stringify(notifications));
+                if (currentStudentVid) {
+                    localStorage.setItem(STORAGE_KEYS.currentVid, currentStudentVid);
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.currentVid);
+                }
+                localStorage.setItem(STORAGE_KEYS.adminSession, isAdminLoggedIn ? "true" : "false");
+            } catch (error) {
+                // Gracefully handle restricted storage environments
+            }
+        }
+
+        function getLoggedInStudent() {
+            if (!currentStudentVid) return null;
+            return users.find(u => u.vid.toLowerCase() === currentStudentVid.toLowerCase()) || null;
+        }
+
+        /* ==================== NAVIGATION & HERO STATS ==================== */
+        function showSection(sectionId) {
+            const sections = ["eventsSection", "studentSection", "noticeSection", "adminSection"];
+            for (let i = 0; i < sections.length; i++) {
+                document.getElementById(sections[i]).style.display = "none";
+                document.getElementById("nav-" + sections[i]).classList.remove("active");
+            }
+            document.getElementById(sectionId).style.display = "block";
+            document.getElementById("nav-" + sectionId).classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateHeaderAndHero() {
+            const student = getLoggedInStudent();
+            const pill = document.getElementById("navLoginPill");
+            const pillText = document.getElementById("navLoginText");
+
+            if (student) {
+                pill.className = "status-pill status-logged";
+                pillText.textContent = "VID: " + student.vid;
+            } else {
+                pill.className = "status-pill status-guest";
+                pillText.textContent = "Not Logged In";
+            }
+
+            let openSeats = 0;
+            let totalBooked = 0;
+            for (let i = 0; i < events.length; i++) {
+                openSeats += Math.max(0, events[i].limit - events[i].registered);
+                totalBooked += events[i].registered;
+            }
+
+            document.getElementById("heroLiveEvents").textContent = events.length;
+            document.getElementById("heroAvailSeats").textContent = openSeats;
+            document.getElementById("heroTotalRegs").textContent = totalBooked;
+
+            if (notifications.length > 0) {
+                document.getElementById("liveBannerText").textContent = notifications[0].text;
+            }
+        }
+
+        /* ==================== SECTION 1: UPCOMING EVENTS ==================== */
+        function getCategoryButtonClass(category) {
+            if (category === "Competition") return "btn-primary";
+            if (category === "Workshop") return "btn-teal";
+            if (category === "Seminar") return "btn-amber";
+            return "btn-rose";
+        }
+
+        function displayEvents() {
+            const container = document.getElementById("eventsContainer");
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            const catFilter = document.getElementById("categoryFilter").value;
+            const statusFilter = document.getElementById("statusFilter").value;
+
+            container.innerHTML = "";
+            let visibleCount = 0;
+
+            for (let i = 0; i < events.length; i++) {
+                const ev = events[i];
+                const seatsLeft = Math.max(0, ev.limit - ev.registered);
+
+                const matchesQuery =
+                    ev.title.toLowerCase().includes(query) ||
+                    ev.venue.toLowerCase().includes(query);
+                const matchesCategory = catFilter === "All" || ev.category === catFilter;
+                const matchesStatus =
+                    statusFilter === "All" ||
+                    (statusFilter === "Available" && seatsLeft > 0) ||
+                    (statusFilter === "Full" && seatsLeft === 0);
+
+                if (matchesQuery && matchesCategory && matchesStatus) {
+                    visibleCount++;
+
+                    const pct = Math.min(100, Math.round((ev.registered / ev.limit) * 100));
+                    const catLower = ev.category.toLowerCase();
+
+                    let barClass = "fill-emerald";
+                    let tagClass = "status-available";
+                    let tagText = "Available";
+
+                    if (seatsLeft === 0) {
+                        barClass = "fill-rose";
+                        tagClass = "status-full";
+                        tagText = "Housefull";
+                    } else if (seatsLeft <= 5) {
+                        barClass = "fill-amber";
+                        tagClass = "status-fast";
+                        tagText = "Filling Fast";
+                    }
+
+                    const btnClass = getCategoryButtonClass(ev.category);
+                    const actionButton = seatsLeft > 0
+                        ? `<button class="btn ${btnClass} btn-full" onclick="jumpToRegister(${ev.id})">Register Now</button>`
+                        : `<button class="btn btn-disabled btn-full" disabled>Registration Closed</button>`;
+
+                    container.innerHTML += `
+                        <div class="event-card card-${catLower}">
+                            <div>
+                                <div class="card-top-row">
+                                    <span class="cat-pill cat-${catLower}">${escapeHTML(ev.category)}</span>
+                                    <span class="status-tag ${tagClass}">${tagText}</span>
+                                </div>
+                                <h3>${escapeHTML(ev.title)}</h3>
+                                <p class="event-desc">${escapeHTML(ev.desc)}</p>
+                                <div class="event-meta">
+                                    <div class="meta-row">
+                                        <span class="meta-label">Schedule</span>
+                                        <span class="meta-value">${escapeHTML(ev.schedule)}</span>
+                                    </div>
+                                    <div class="meta-row">
+                                        <span class="meta-label">Venue</span>
+                                        <span class="meta-value">${escapeHTML(ev.venue)}</span>
+                                    </div>
+                                    <div class="meta-row">
+                                        <span class="meta-label">Eligibility</span>
+                                        <span class="meta-value">${escapeHTML(ev.eligibility)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="seat-header">
+                                    <span class="muted">Seat Capacity</span>
+                                    <span class="seat-count-text">${seatsLeft} left of ${ev.limit}</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill ${barClass}" style="width: ${pct}%;"></div>
+                                </div>
+                                ${actionButton}
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            if (visibleCount === 0) {
+                container.innerHTML = `<div class="panel-card" style="text-align: center;"><p class="muted" style="margin: 0;">No Macbease campus events match your current search or filters.</p></div>`;
+            }
+        }
+
+        function jumpToRegister(eventId) {
+            pendingEventId = eventId;
+            showSection("studentSection");
+            closePass();
+            hideFeedback("regFeedback");
+
+            if (getLoggedInStudent()) {
+                document.getElementById("regEventSelect").value = eventId;
+            } else {
+                switchAuthTab("login");
+                showFeedback("loginFeedback", "Sign in with your LPU VID No to continue registering for your selected event.", false);
+            }
+        }
+
+        /* ==================== SECTION 2: STUDENT AUTH & PORTAL ==================== */
+        function switchAuthTab(tab) {
+            hideFeedback("loginFeedback");
+            hideFeedback("signupFeedback");
+
+            const isLogin = tab === "login";
+            document.getElementById("loginPanel").style.display = isLogin ? "block" : "none";
+            document.getElementById("signupPanel").style.display = isLogin ? "none" : "block";
+            document.getElementById("tabLogin").className = "auth-tab" + (isLogin ? " active" : "");
+            document.getElementById("tabSignup").className = "auth-tab" + (!isLogin ? " active" : "");
+        }
+
+        function fillDemoStudent() {
+            document.getElementById("loginVid").value = "12601234";
+            document.getElementById("loginPassword").value = "lpu123";
+            hideFeedback("loginFeedback");
+        }
+
+        function loginStudent() {
+            const vid = document.getElementById("loginVid").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+
+            if (!vid || !password) {
+                showFeedback("loginFeedback", "Please enter both your LPU VID No and Password.", true);
+                return;
+            }
+
+            const matched = users.find(
+                u => u.vid.toLowerCase() === vid.toLowerCase() && u.password === password
+            );
+
+            if (!matched) {
+                showFeedback("loginFeedback", "Invalid LPU VID No or Password. Try demo VID 12601234 / lpu123.", true);
+                return;
+            }
+
+            currentStudentVid = matched.vid;
+            document.getElementById("loginVid").value = "";
+            document.getElementById("loginPassword").value = "";
+            hideFeedback("loginFeedback");
+
+            saveState();
+            refreshAll();
+
+            if (pendingEventId) {
+                document.getElementById("regEventSelect").value = pendingEventId;
+                pendingEventId = null;
+            }
+            showFeedback("regFeedback", "Welcome back to Macbease, " + matched.name + "!", false);
+        }
+
+        function signupStudent() {
+            const name = document.getElementById("signupName").value.trim();
+            const vid = document.getElementById("signupVid").value.trim();
+            const course = document.getElementById("signupCourse").value.trim();
+            const email = document.getElementById("signupEmail").value.trim();
+            const password = document.getElementById("signupPassword").value.trim();
+
+            if (!name || !vid || !course || !email || !password) {
+                showFeedback("signupFeedback", "Please complete all fields to register your LPU student account.", true);
+                return;
+            }
+
+            const exists = users.some(u => u.vid.toLowerCase() === vid.toLowerCase());
+            if (exists) {
+                showFeedback("signupFeedback", "LPU VID " + vid + " is already registered on Macbease. Please use Student Login.", true);
+                return;
+            }
+
+            users.push({ vid, password, name, course, email });
+            currentStudentVid = vid;
+            pushNotification("New student registered on Macbease: " + name + " (VID: " + vid + ").", "teal");
+
+            document.getElementById("signupName").value = "";
+            document.getElementById("signupVid").value = "";
+            document.getElementById("signupCourse").value = "";
+            document.getElementById("signupEmail").value = "";
+            document.getElementById("signupPassword").value = "";
+            hideFeedback("signupFeedback");
+
+            saveState();
+            refreshAll();
+
+            if (pendingEventId) {
+                document.getElementById("regEventSelect").value = pendingEventId;
+                pendingEventId = null;
+            }
+            showFeedback("regFeedback", "Welcome to Macbease, " + name + "! Your student account is ready.", false);
+        }
+
+        function logoutStudent() {
+            currentStudentVid = null;
+            closePass();
+            hideFeedback("regFeedback");
+            hideFeedback("myEventsFeedback");
+            saveState();
+            refreshAll();
+            switchAuthTab("login");
+        }
+
+        function populateEventDropdown() {
+            const select = document.getElementById("regEventSelect");
+            const currentSelection = select.value;
+            select.innerHTML = "";
+
+            for (let i = 0; i < events.length; i++) {
+                const ev = events[i];
+                const left = Math.max(0, ev.limit - ev.registered);
+                const option = document.createElement("option");
+                option.value = ev.id;
+                option.textContent = ev.title + " (" + (left === 0 ? "Housefull" : left + " seats left") + ")";
+                select.appendChild(option);
+            }
+
+            if (currentSelection && events.some(e => String(e.id) === String(currentSelection))) {
+                select.value = currentSelection;
+            }
+        }
+
+        function renderStudentPortal() {
+            const student = getLoggedInStudent();
+            const authCard = document.getElementById("studentAuthCard");
+            const portalContent = document.getElementById("studentPortalContent");
+
+            if (!student) {
+                authCard.style.display = "block";
+                portalContent.style.display = "none";
+                return;
+            }
+
+            authCard.style.display = "none";
+            portalContent.style.display = "block";
+
+            document.getElementById("profileAvatar").textContent = getInitials(student.name);
+            document.getElementById("profileName").textContent = student.name;
+            document.getElementById("profileVidChip").textContent = "VID: " + student.vid;
+            document.getElementById("profileCourse").textContent = student.course;
+            document.getElementById("profileEmail").textContent = student.email;
+
+            document.getElementById("regName").value = student.name;
+            document.getElementById("regVid").value = student.vid;
+            document.getElementById("regCourse").value = student.course;
+            document.getElementById("regEmail").value = student.email;
+
+            renderMyRegistrations(student.vid);
+        }
+
+        function registerForEvent() {
+            const student = getLoggedInStudent();
+            if (!student) {
+                showFeedback("regFeedback", "Please sign in first to book a seat.", true);
+                return;
+            }
+
+            const eventId = Number(document.getElementById("regEventSelect").value);
+            const selectedEvent = events.find(e => e.id === eventId);
+
+            if (!selectedEvent) {
+                showFeedback("regFeedback", "Please select a valid campus event.", true);
+                return;
+            }
+
+            if (selectedEvent.registered >= selectedEvent.limit) {
+                showFeedback("regFeedback", "Registration closed! " + selectedEvent.title + " is currently Housefull.", true);
+                return;
+            }
+
+            const alreadyRegistered = registrations.some(
+                r => r.eventId === eventId && r.vid.toLowerCase() === student.vid.toLowerCase()
+            );
+
+            if (alreadyRegistered) {
+                showFeedback("regFeedback", "Duplicate entry blocked: VID " + student.vid + " is already registered for " + selectedEvent.title + ".", true);
+                return;
+            }
+
+            selectedEvent.registered += 1;
+
+            const record = {
+                regId: "MCB-" + Math.floor(1000 + Math.random() * 9000),
+                vid: student.vid,
+                name: student.name,
+                course: student.course,
+                email: student.email,
+                eventId: selectedEvent.id,
+                eventTitle: selectedEvent.title,
+                schedule: selectedEvent.schedule,
+                venue: selectedEvent.venue,
+                time: getTimestamp()
+            };
+
+            registrations.push(record);
+            pushNotification(student.name + " (VID: " + student.vid + ") registered for " + selectedEvent.title + ".", "emerald");
+
+            if (selectedEvent.limit - selectedEvent.registered === 0) {
+                pushNotification("Housefull Alert: " + selectedEvent.title + " has reached full seat capacity!", "rose");
+            }
+
+            saveState();
+            refreshAll();
+            openPass(record);
+            showFeedback("regFeedback", "Registration confirmed! Macbease Digital Event Pass " + record.regId + " generated below.", false);
+        }
+
+        function openPass(record) {
+            document.getElementById("passRegId").textContent = record.regId;
+            document.getElementById("passName").textContent = record.name;
+            document.getElementById("passVid").textContent = record.vid;
+            document.getElementById("passCourse").textContent = record.course;
+            document.getElementById("passEmail").textContent = record.email;
+            document.getElementById("passEvent").textContent = record.eventTitle;
+            document.getElementById("passSchedule").textContent = record.schedule;
+            document.getElementById("passVenue").textContent = record.venue;
+            document.getElementById("passTime").textContent = record.time;
+
+            const passEl = document.getElementById("digitalPassCard");
+            passEl.style.display = "block";
+            passEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function closePass() {
+            document.getElementById("digitalPassCard").style.display = "none";
+        }
+
+        function printPass() {
+            window.print();
+        }
+
+        function renderMyRegistrations(studentVid) {
+            const container = document.getElementById("myRegistrationsContainer");
+            const myRegs = registrations.filter(r => r.vid.toLowerCase() === studentVid.toLowerCase());
+            document.getElementById("myEventsCount").textContent = myRegs.length;
+
+            if (myRegs.length === 0) {
+                container.innerHTML = `<p class="muted" style="margin: 0;">You have no registered events yet. Select an event above to receive your Macbease Digital Event Pass.</p>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            for (let i = 0; i < myRegs.length; i++) {
+                const r = myRegs[i];
+                container.innerHTML += `
+                    <div class="ticket-item">
+                        <div class="ticket-info">
+                            <h4>${escapeHTML(r.eventTitle)} <span class="vid-chip" style="background-color:#fef3c7;color:#92400e;border-color:#fcd34d;">${escapeHTML(r.regId)}</span></h4>
+                            <p>${escapeHTML(r.schedule)} &bull; ${escapeHTML(r.venue)}</p>
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn btn-soft-emerald btn-sm" onclick="viewPassById('${escapeHTML(r.regId)}')">View Pass</button>
+                            <button class="btn btn-soft-rose btn-sm" onclick="cancelSeat('${escapeHTML(r.regId)}')">Cancel Seat</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function viewPassById(regId) {
+            const found = registrations.find(r => r.regId === regId);
+            if (found) openPass(found);
+        }
+
+        function cancelSeat(regId) {
+            const index = registrations.findIndex(r => r.regId === regId);
+            if (index === -1) return;
+
+            const canceled = registrations[index];
+            registrations.splice(index, 1);
+
+            const ev = events.find(e => e.id === canceled.eventId);
+            if (ev && ev.registered > 0) {
+                ev.registered -= 1;
+            }
+
+            if (document.getElementById("passRegId").textContent === regId) {
+                closePass();
+            }
+
+            pushNotification(canceled.name + " (VID: " + canceled.vid + ") canceled a seat for " + canceled.eventTitle + ".", "amber");
+            saveState();
+            refreshAll();
+            showFeedback("myEventsFeedback", "Seat canceled for " + canceled.eventTitle + ". Live availability updated.", false);
+        }
+
+        /* ==================== SECTION 3: NOTIFICATIONS ==================== */
+        function renderNotifications() {
+            const container = document.getElementById("notificationsContainer");
+            document.getElementById("navNoticeCount").textContent = notifications.length;
+            document.getElementById("noticeFeedCount").textContent = notifications.length;
+
+            if (notifications.length === 0) {
+                container.innerHTML = `<p class="muted" style="margin: 0;">All caught up! No notifications right now.</p>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            for (let i = 0; i < notifications.length; i++) {
+                const item = notifications[i];
+                const toneClass = "notice-" + (item.tone || "indigo");
+                container.innerHTML += `
+                    <div class="notice-item ${toneClass}">
+                        ${escapeHTML(item.text)}
+                        <span class="notice-time">${escapeHTML(item.time)}</span>
+                    </div>
+                `;
+            }
+        }
+
+        function clearNotifications() {
+            notifications = [];
+            saveState();
+            renderNotifications();
+            document.getElementById("liveBannerText").textContent = "Notifications cleared. Explore Upcoming Events on Macbease.";
+        }
+
+        /* ==================== SECTION 4: ORGANIZER DASHBOARD ==================== */
+        function fillDemoAdmin() {
+            document.getElementById("adminVidInput").value = ADMIN_CREDENTIALS.vid;
+            document.getElementById("adminPassInput").value = ADMIN_CREDENTIALS.password;
+            hideFeedback("adminLoginFeedback");
+        }
+
+        function loginAdmin() {
+            const vid = document.getElementById("adminVidInput").value.trim();
+            const pass = document.getElementById("adminPassInput").value.trim();
+
+            if (vid === ADMIN_CREDENTIALS.vid && pass === ADMIN_CREDENTIALS.password) {
+                isAdminLoggedIn = true;
+                document.getElementById("adminVidInput").value = "";
+                document.getElementById("adminPassInput").value = "";
+                hideFeedback("adminLoginFeedback");
+                saveState();
+                refreshAll();
+            } else {
+                showFeedback("adminLoginFeedback", "Invalid Organizer VID or Password. Try admin101 / lpuadmin.", true);
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            closeResetConfirm();
+            hideFeedback("adminEventFeedback");
+            saveState();
+            refreshAll();
+        }
+
+        function openResetConfirm() {
+            document.getElementById("resetConfirmBanner").style.display = "block";
+        }
+
+        function closeResetConfirm() {
+            document.getElementById("resetConfirmBanner").style.display = "none";
+        }
+
+        function confirmResetDemoData() {
+            try {
+                localStorage.removeItem(STORAGE_KEYS.events);
+                localStorage.removeItem(STORAGE_KEYS.users);
+                localStorage.removeItem(STORAGE_KEYS.regs);
+                localStorage.removeItem(STORAGE_KEYS.notices);
+                localStorage.removeItem(STORAGE_KEYS.currentVid);
+            } catch (error) {
+                // Ignore if storage unavailable
+            }
+
+            events = JSON.parse(JSON.stringify(DEFAULT_EVENTS));
+            users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+            registrations = [];
+            currentStudentVid = null;
+            notifications = [
+                { text: "Macbease demo data restored by organizer. All 4 LPU campus events are live.", tone: "indigo", time: getTimestamp() }
+            ];
+
+            closeResetConfirm();
+            closePass();
+            saveState();
+            refreshAll();
+            showFeedback("adminEventFeedback", "Macbease portal data has been reset to default demo state.", false);
+        }
+
+        function publishEvent() {
+            const title = document.getElementById("evTitle").value.trim();
+            const category = document.getElementById("evCategory").value;
+            const schedule = document.getElementById("evSchedule").value.trim();
+            const venue = document.getElementById("evVenue").value.trim();
+            const eligibility = document.getElementById("evEligibility").value.trim();
+            const limit = Number(document.getElementById("evLimit").value);
+            const desc = document.getElementById("evDesc").value.trim();
+
+            if (!title || !schedule || !venue || !eligibility || !desc || !limit || limit < 1) {
+                showFeedback("adminEventFeedback", "Please fill in all fields and enter a seat limit of at least 1.", true);
+                return;
+            }
+
+            events.push({
+                id: Date.now(),
+                title,
+                category,
+                schedule,
+                venue,
+                eligibility,
+                limit,
+                registered: 0,
+                desc
+            });
+
+            pushNotification("New Macbease Event Published: " + title + " (" + limit + " seats open).", "indigo");
+
+            document.getElementById("evTitle").value = "";
+            document.getElementById("evSchedule").value = "";
+            document.getElementById("evVenue").value = "";
+            document.getElementById("evEligibility").value = "";
+            document.getElementById("evLimit").value = "";
+            document.getElementById("evDesc").value = "";
+
+            saveState();
+            refreshAll();
+            showFeedback("adminEventFeedback", "Event '" + title + "' published to Macbease successfully!", false);
+        }
+
+        function addEventSeats(eventId) {
+            const ev = events.find(e => e.id === eventId);
+            if (!ev) return;
+
+            ev.limit += 5;
+            pushNotification("Seat capacity increased (+5 seats) for " + ev.title + ". New limit: " + ev.limit + ".", "teal");
+            saveState();
+            refreshAll();
+        }
+
+        function deleteEvent(eventId) {
+            const ev = events.find(e => e.id === eventId);
+            if (!ev) return;
+
+            events = events.filter(e => e.id !== eventId);
+            pushNotification("Event removed from Macbease: " + ev.title + ".", "rose");
+            saveState();
+            refreshAll();
+        }
+
+        function renderAdminDashboard() {
+            const authCard = document.getElementById("adminAuthCard");
+            const dashContent = document.getElementById("adminDashboardContent");
+
+            if (!isAdminLoggedIn) {
+                authCard.style.display = "block";
+                dashContent.style.display = "none";
+                return;
+            }
+
+            authCard.style.display = "none";
+            dashContent.style.display = "block";
+
+            let seatsLeftTotal = 0;
+            let fullEventsTotal = 0;
+            for (let i = 0; i < events.length; i++) {
+                const left = Math.max(0, events[i].limit - events[i].registered);
+                seatsLeftTotal += left;
+                if (left === 0) fullEventsTotal++;
+            }
+
+            document.getElementById("statTotalEvents").textContent = events.length;
+            document.getElementById("statTotalRegs").textContent = registrations.length;
+            document.getElementById("statSeatsLeft").textContent = seatsLeftTotal;
+            document.getElementById("statFullEvents").textContent = fullEventsTotal;
+
+            // Render Manage Events & Seat Capacity Table
+            const manageBody = document.getElementById("manageEventsTableBody");
+            if (events.length === 0) {
+                manageBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #64748b;">No events available. Create a new event above.</td></tr>`;
+            } else {
+                manageBody.innerHTML = "";
+                for (let i = 0; i < events.length; i++) {
+                    const ev = events[i];
+                    const catLower = ev.category.toLowerCase();
+                    manageBody.innerHTML += `
+                        <tr>
+                            <td><strong>${escapeHTML(ev.title)}</strong></td>
+                            <td><span class="cat-pill cat-${catLower}">${escapeHTML(ev.category)}</span></td>
+                            <td>${escapeHTML(ev.schedule)}</td>
+                            <td>${escapeHTML(ev.venue)}</td>
+                            <td><span class="capacity-chip">${ev.registered} / ${ev.limit}</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn btn-soft-emerald btn-sm" onclick="addEventSeats(${ev.id})">+5 Seats</button>
+                                    <button class="btn btn-soft-rose btn-sm" onclick="deleteEvent(${ev.id})">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }
+            }
+
+            // Render Registered Participants Table
+            const tbody = document.getElementById("participantsTableBody");
+            document.getElementById("adminRegCount").textContent = registrations.length;
+
+            if (registrations.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #64748b;">No student registrations recorded yet.</td></tr>`;
+            } else {
+                tbody.innerHTML = "";
+                for (let i = 0; i < registrations.length; i++) {
+                    const r = registrations[i];
+                    tbody.innerHTML += `
+                        <tr>
+                            <td><strong>${escapeHTML(r.regId)}</strong></td>
+                            <td>${escapeHTML(r.name)}</td>
+                            <td>${escapeHTML(r.vid)}</td>
+                            <td>${escapeHTML(r.course)}</td>
+                            <td>${escapeHTML(r.email)}</td>
+                            <td>${escapeHTML(r.eventTitle)}</td>
+                            <td class="muted">${escapeHTML(r.time)}</td>
+                        </tr>
+                    `;
+                }
+            }
+        }
+
+        /* ==================== KEYBOARD ENTER SUPPORT & INIT ==================== */
+        function bindEnterKey(inputId, callback) {
+            const el = document.getElementById(inputId);
+            if (el) {
+                el.addEventListener("keydown", function (e) {
+                    if (e.key === "Enter") callback();
+                });
+            }
+        }
+
+        function refreshAll() {
+            updateHeaderAndHero();
+            displayEvents();
+            populateEventDropdown();
+            renderStudentPortal();
+            renderNotifications();
+            renderAdminDashboard();
+        }
+
+        window.onload = function () {
+            loadState();
+            refreshAll();
+            bindEnterKey("loginPassword", loginStudent);
+            bindEnterKey("signupPassword", signupStudent);
+            bindEnterKey("adminPassInput", loginAdmin);
+        };
+    </script>
+</body>
+</html>
